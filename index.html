@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Message</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  .content {
+    width: 700px;
+    min-height: 500px;
+    background: #f0ede6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 100px 80px;
+    position: relative;
+    transition: opacity 0.4s ease;
+  }
+  .instruction {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: #222;
+    margin-bottom: 70px;
+  }
+  .arrow-wrap {
+    margin-left: 50px;
+    margin-bottom: 12px;
+  }
+  .arrow-wrap svg {
+    width: 36px;
+    height: 55px;
+  }
+  .dot-wrap {
+    margin-left: 68px;
+    cursor: pointer;
+    position: relative;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    background: #111;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    position: relative;
+    z-index: 2;
+  }
+  .dot-wrap:hover .dot {
+    transform: scale(1.5);
+  }
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid #666;
+    width: 28px;
+    height: 28px;
+    opacity: 0;
+    z-index: 1;
+  }
+  .dot-wrap:hover .ripple {
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%   { transform: scale(0.6); opacity: 0.7; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .message {
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    color: #222;
+    margin-left: 68px;
+  }
+  .fade-out { opacity: 0; }
+  .fade-in  { animation: fadeIn 0.8s ease forwards; }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .delayed-1 { opacity: 0; animation: fadeIn 0.6s ease 0.1s forwards; }
+  .delayed-2 { opacity: 0; animation: fadeIn 0.6s ease 0.25s forwards; }
+  .delayed-3 { opacity: 0; animation: fadeIn 0.9s ease 0.5s forwards; }
+</style>
+</head>
+<body>
+
+<div class="content" id="card">
+  <div class="instruction">STARE AT THE DOT TO REVEAL A SPECIAL MESSAGE</div>
+  <div class="arrow-wrap">
+    <svg viewBox="0 0 30 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 3 Q13 28 20 47" stroke="#111" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M20 47 L14 38" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M20 47 L24 37" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="dot-wrap" id="dotBtn" onclick="reveal()">
+    <div class="ripple"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+<script>
+function reveal() {
+  const card = document.getElementById('card');
+  card.classList.add('fade-out');
+
+  setTimeout(() => {
+    card.innerHTML = `
+      <div class="instruction delayed-1">STARE AT THE DOT TO REVEAL A SPECIAL MESSAGE</div>
+      <div class="arrow-wrap delayed-2">
+        <svg viewBox="0 0 30 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 3 Q13 28 20 47" stroke="#111" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M20 47 L14 38" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M20 47 L24 37" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="message delayed-3">i love you</div>
+    `;
+    card.classList.remove('fade-out');
+    card.style.opacity = '1';
+  }, 400);
+}
+</script>
+
+</body>
+</html>
